@@ -1,1571 +1,283 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PURE TALENT | السيادة في إدارة الكوادر البشرية</title>
-    
-    <!-- Meta Descriptions for SEO -->
-    <meta name="description" content="PURE TALENT - Sovereign Workforce Solutions & Elite Recruitment in the UAE.">
-    <meta name="keywords" content="recruitment, manpower, UAE, Abu Dhabi, elite workforce, corporate solutions">
-    <meta name="author" content="PURE TALENT HOLDINGS">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { 
-                        primary: '#C04F15', 
-                        'primary-light': '#d96121',
-                        'primary-dark': '#963c0f',
-                        'bg-dark': '#030303',
-                        'bg-card': '#0a0a0a',
-                        'glass-border': 'rgba(255, 255, 255, 0.05)',
-                        'glass-bg': 'rgba(10, 10, 10, 0.65)'
-                    },
-                    fontFamily: { 
-                        sans: ['Cairo', 'Poppins', 'sans-serif'],
-                        mono: ['Courier New', 'monospace']
-                    },
-                    boxShadow: {
-                        'glow': '0 0 25px rgba(192, 79, 21, 0.35)',
-                        'glow-lg': '0 0 50px rgba(192, 79, 21, 0.55)'
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        :root {
-            --primary: #C04F15;
-            --bg-dark: #030303;
-            --text-light: #f4f4f5;
-            --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            --transition-fast: all 0.3s ease;
-        }
-
-        /* Base Resets */
-        * { box-sizing: border-box; }
-        body { 
-            background-color: var(--bg-dark); 
-            color: var(--text-light); 
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            cursor: none; /* Custom premium cursor */
-        }
-        
-        /* Language Specific Typography */
-        .lang-en { font-family: 'Poppins', sans-serif !important; }
-        .lang-ar { font-family: 'Cairo', sans-serif !important; }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #000; }
-        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
-
-        /* Premium Custom Cursor Trail */
-        .cursor-dot {
-            width: 8px; height: 8px; background: var(--primary);
-            border-radius: 50%; position: fixed; top: 0; left: 0;
-            pointer-events: none; z-index: 10000; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background 0.2s;
-        }
-        .cursor-outline {
-            width: 44px; height: 44px; border: 1px solid rgba(192, 79, 21, 0.4);
-            border-radius: 50%; position: fixed; top: 0; left: 0;
-            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-            transition: transform 0.08s ease-out, width 0.2s, height 0.2s, border-color 0.2s;
-        }
-        .cursor-hover .cursor-dot { width: 0; height: 0; }
-        .cursor-hover .cursor-outline {
-            width: 65px; height: 65px; background: rgba(192, 79, 21, 0.08);
-            border-color: var(--primary); backdrop-filter: blur(4px);
-        }
-
-        /* Preloader Screen */
-        #preloader {
-            position: fixed; inset: 0; background: var(--bg-dark);
-            z-index: 20000; display: flex; justify-content: center; align-items: center;
-            flex-direction: column; transition: opacity 1s ease, visibility 1s;
-        }
-        .loader-logo { font-size: 3rem; font-weight: 900; letter-spacing: 12px; position: relative; overflow: hidden; }
-        .loader-logo span { color: var(--primary); }
-        .loader-line { width: 220px; height: 1px; background: rgba(255,255,255,0.08); margin-top: 20px; position: relative; overflow: hidden; }
-        .loader-line::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--primary); animation: loadSweep 2s infinite ease-in-out; }
-        @keyframes loadSweep { 50% { left: 100%; } 100% { left: 100%; } }
-
-        /* Cinematic Video Background with fallback styling */
-        .video-wrapper {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden;
-            background: linear-gradient(rgba(3,3,3,0.85), rgba(3,3,3,0.95)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') no-repeat center center;
-            background-size: cover;
-        }
-        .video-wrapper video {
-            width: 100vw; height: 100vh; object-fit: cover;
-            filter: grayscale(0.9) brightness(0.2) contrast(1.15);
-        }
-        .video-overlay {
-            position: absolute; inset: 0; z-index: -1;
-            background: linear-gradient(to bottom, rgba(3,3,3,0.7) 0%, rgba(192,79,21,0.08) 50%, rgba(3,3,3,1) 100%);
-        }
-
-        /* Interactive Particle Network Canvas */
-        #networkCanvas {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.55; pointer-events: none;
-        }
-
-        /* Glassmorphism Cards with Glowing borders on hover */
-        .premium-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 4px;
-            transition: var(--transition-slow);
-            position: relative; overflow: hidden;
-        }
-        .premium-card::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
-            transform: skewX(-20deg); transition: 0.6s;
-        }
-        .premium-card:hover { border-color: rgba(192,79,21,0.4); transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.6); }
-        .premium-card:hover::before { left: 150%; }
-
-        /* Full Screen Navigation Menu Overlay */
-        .nav-overlay {
-            position: fixed; inset: 0; background: rgba(3,3,3,0.98); z-index: 1000;
-            display: flex; align-items: center; justify-content: center;
-            clip-path: circle(0% at calc(100% - 40px) 40px);
-            transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .nav-overlay.active { clip-path: circle(150% at calc(100% - 40px) 40px); }
-        .lang-en .nav-overlay { clip-path: circle(0% at 40px 40px); }
-        .lang-en .nav-overlay.active { clip-path: circle(150% at 40px 40px); }
-
-        .menu-link {
-            font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; color: #fff; text-transform: uppercase;
-            text-decoration: none; position: relative; display: inline-block; overflow: hidden; margin: 12px 0;
-            opacity: 0; transform: translateY(40px); transition: opacity 0.4s, transform 0.4s;
-        }
-        .nav-overlay.active .menu-link { opacity: 1; transform: translateY(0); }
-        /* Staggered entrance of navigation links */
-        .nav-overlay.active .menu-link:nth-child(1) { transition-delay: 0.15s; }
-        .nav-overlay.active .menu-link:nth-child(2) { transition-delay: 0.25s; }
-        .nav-overlay.active .menu-link:nth-child(3) { transition-delay: 0.35s; }
-        .nav-overlay.active .menu-link:nth-child(4) { transition-delay: 0.45s; }
-        .nav-overlay.active .menu-link:nth-child(5) { transition-delay: 0.55s; }
-        .nav-overlay.active .menu-link:nth-child(6) { transition-delay: 0.65s; }
-
-        .menu-link::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 3px;
-            background: var(--primary); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .menu-link:hover::after { width: 100%; }
-        .menu-link:hover { color: var(--primary); }
-
-        /* Animated Hamburger Button */
-        .hamburger {
-            width: 40px; height: 30px; display: flex; flex-direction: column; justify-content: space-between;
-            cursor: pointer; z-index: 1001; position: relative; mix-blend-mode: difference;
-        }
-        .hamburger span {
-            width: 100%; height: 2px; background: #fff; transition: var(--transition-fast); transform-origin: right center;
-        }
-        .hamburger.active span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 5px); width: 110%; }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(45deg) translate(-5px, -5px); width: 110%; }
-
-        /* Interactive Org Chart Connection Cables */
-        .tree-connector {
-            position: absolute; inset: 0; pointer-events: none; z-index: 0;
-        }
-        .tree-connector path {
-            fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 2;
-            transition: stroke 0.4s, filter 0.4s; stroke-dasharray: 1000; stroke-dashoffset: 1000;
-        }
-        .tree-connector path.animated { animation: drawPath 2s ease forwards; }
-        .tree-connector path.active-path {
-            stroke: var(--primary); filter: drop-shadow(0 0 8px rgba(192,79,21,0.8)); stroke-width: 3;
-        }
-        @keyframes drawPath { to { stroke-dashoffset: 0; } }
-
-        .org-node { cursor: pointer; position: relative; z-index: 10; }
-        .org-node.ceo { border-color: var(--primary); box-shadow: 0 0 25px rgba(192, 79, 21, 0.25); }
-
-        /* Custom Modal Overlay Design */
-        .custom-modal {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(12px);
-            z-index: 5000; display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
-        }
-        .custom-modal.active { opacity: 1; pointer-events: all; }
-        .modal-content {
-            background: #0a0a0a; border: 1px solid var(--primary); padding: 45px; max-width: 600px;
-            width: 90%; transform: scale(0.9) translateY(20px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative; border-radius: 4px;
-        }
-        .custom-modal.active .modal-content { transform: scale(1) translateY(0); }
-        .modal-close {
-            position: absolute; top: 15px; right: 15px; background: none; border: none;
-            color: #fff; font-size: 24px; cursor: pointer; transition: color 0.3s;
-        }
-        .lang-en .modal-close { right: auto; left: 15px; }
-        .modal-close:hover { color: var(--primary); }
-
-        /* Dynamic Forms */
-        .input-group { position: relative; margin-bottom: 30px; }
-        .input-group input, .input-group textarea {
-            width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2);
-            padding: 15px 0; color: #fff; font-size: 16px; outline: none; transition: border-color 0.3s;
-        }
-        .input-group label {
-            position: absolute; top: 15px; right: 0; color: rgba(255,255,255,0.5); pointer-events: none;
-            transition: all 0.3s ease; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;
-        }
-        .lang-en .input-group label { right: auto; left: 0; }
-        .input-group input:focus, .input-group textarea:focus { border-bottom-color: var(--primary); }
-        .input-group input:focus ~ label, .input-group input:valid ~ label,
-        .input-group textarea:focus ~ label, .input-group textarea:valid ~ label {
-            top: -10px; font-size: 10px; color: var(--primary);
-        }
-
-        /* File Upload Area */
-        .file-upload-wrapper {
-            border: 2px dashed rgba(255,255,255,0.2); padding: 40px; text-align: center;
-            cursor: pointer; transition: all 0.3s; border-radius: 4px; position: relative;
-        }
-        .file-upload-wrapper:hover { border-color: var(--primary); background: rgba(192,79,21,0.05); }
-        .file-upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-
-        /* Custom Geolocation schematic grid graphic */
-        .geo-matrix {
-            background-image: radial-gradient(rgba(192,79,21,0.25) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-    </style>
-</head>
-<body class="lang-ar">
-
-    <!-- Custom Cursor elements -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-outline" id="cursorOutline"></div>
-
-    <!-- Preloader Screen -->
-    <div id="preloader">
-        <div class="loader-logo">PURE<span>TALENT</span></div>
-        <div class="text-[10px] uppercase tracking-[0.5em] mt-4 text-gray-500 font-mono" id="loadingText">Initializing Corporate Matrix...</div>
-        <div class="loader-line"></div>
-    </div>
-
-    <!-- Navigation Header -->
-    <header class="fixed top-0 w-full p-6 lg:px-16 z-[1001] flex justify-between items-center mix-blend-difference transition-all duration-500 hover-target" id="mainHeader">
-        <a href="#hero" class="flex items-center gap-4 hover-target" id="logoWrap">
-            <div class="w-12 h-12 border border-primary flex items-center justify-center relative overflow-hidden group">
-                <span class="relative z-10 font-bold text-xl text-white group-hover:text-black transition-colors duration-500">P</span>
-                <div class="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
-            </div>
-            <div class="flex flex-col">
-                <span class="text-xl font-black tracking-[0.2em] uppercase">PURE<span class="text-primary">TALENT</span></span>
-                <span class="text-[9px] uppercase tracking-[0.4em] text-gray-400 font-mono" data-i18n="tagline">Sovereign Workforce</span>
-            </div>
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PureTalent professional manpower supply landing page." />
+    <title>PureTalent | Manpower Supply</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar" id="top">
+        <a class="brand" href="#top" aria-label="PureTalent">
+          <img src="assets/logo-placeholder.svg" alt="PureTalent logo" class="brand-logo" />
         </a>
 
-        <div class="flex items-center gap-8">
-            <button id="langToggle" class="text-xs font-bold border border-white/20 px-4 py-2 uppercase tracking-widest hover:border-primary hover:text-primary transition-all hover-target">EN</button>
-            <div class="hamburger hover-target" id="menuToggle">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Full Screen Navigation Overlay -->
-    <div class="nav-overlay" id="navOverlay">
-        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#C04F15 1px, transparent 1px); background-size: 40px 40px;"></div>
-        <nav class="flex flex-col items-center gap-6 relative z-10">
-            <a href="#hero" class="menu-link hover-target" data-i18n="nav_home">الرئيسية</a>
-            <a href="#about" class="menu-link hover-target" data-i18n="nav_about">عن المؤسسة</a>
-            <a href="#pillars" class="menu-link hover-target" data-i18n="nav_why">لماذا نحن</a>
-            <a href="#services" class="menu-link hover-target" data-i18n="nav_services">القدرات التشغيلية</a>
-            <a href="#structure" class="menu-link hover-target" data-i18n="nav_structure">مصفوفة القيادة</a>
-            <a href="#clients" class="menu-link hover-target" data-i18n="nav_clients">عملاؤنا</a>
-            <a href="#gallery" class="menu-link hover-target" data-i18n="nav_gallery">المعرض التشغيلي</a>
-            <a href="#join" class="menu-link hover-target text-primary" data-i18n="nav_join">بوابة التوظيف</a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#about" data-i18n="nav.about"></a>
+          <a href="#vision" data-i18n="nav.vision"></a>
+          <a href="#services" data-i18n="nav.services"></a>
+          <a href="#clients" data-i18n="nav.clients"></a>
+          <a href="#careers" data-i18n="nav.careers"></a>
         </nav>
-        <div class="absolute bottom-10 text-[10px] tracking-widest text-gray-500 uppercase font-mono" data-i18n="nav_footer">
-            Abu Dhabi Global Market Square
+
+        <div class="header-actions">
+          <select class="language-select" id="languageSelect" aria-label="Language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+          </select>
+          <button class="menu-orbit" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span><span></span>
+          </button>
         </div>
+      </header>
+
+      <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#ceo" data-i18n="nav.ceo"></a>
+        <a href="#vision" data-i18n="nav.vision"></a>
+        <a href="#services" data-i18n="nav.services"></a>
+        <a href="#clients" data-i18n="nav.clients"></a>
+        <a href="#organization" data-i18n="nav.organization"></a>
+        <a href="#careers" data-i18n="nav.careers"></a>
+      </div>
+
+      <main>
+        <section class="hero">
+          <div class="hero-media" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1800&q=80" alt="" />
+          </div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content reveal">
+            <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+            <h1 data-i18n="hero.title"></h1>
+            <p class="hero-copy" data-i18n="hero.copy"></p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#careers" data-i18n="hero.apply"></a>
+              <a class="ghost-btn" href="#services" data-i18n="hero.explore"></a>
+            </div>
+          </div>
+          <div class="stats-band reveal">
+            <div class="stat">
+              <span class="stat-number" data-count="2019">0</span>
+              <span data-i18n="stats.founded"></span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="1200">0</span>
+              <span data-i18n="stats.workers"></span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="38">0</span>
+              <span data-i18n="stats.clients"></span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="24">0</span>
+              <span data-i18n="stats.support"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section split" id="about">
+          <div class="section-copy reveal">
+            <p class="section-kicker" data-i18n="about.kicker"></p>
+            <h2 data-i18n="about.title"></h2>
+            <p data-i18n="about.copy"></p>
+          </div>
+          <div class="image-stack reveal">
+            <img class="main-photo" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=80" alt="Professional workforce planning meeting" />
+            <div class="mini-panel">
+              <strong data-i18n="about.badgeTitle"></strong>
+              <span data-i18n="about.badgeCopy"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section ceo-section" id="ceo">
+          <div class="ceo-photo reveal">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80" alt="CEO portrait placeholder" />
+          </div>
+          <div class="ceo-message reveal">
+            <p class="section-kicker" data-i18n="ceo.kicker"></p>
+            <h2 data-i18n="ceo.title"></h2>
+            <blockquote data-i18n="ceo.quote"></blockquote>
+            <p class="signature" data-i18n="ceo.name"></p>
+          </div>
+        </section>
+
+        <section class="section vision-grid" id="vision">
+          <article class="vision-card reveal">
+            <span class="icon-mark">01</span>
+            <h2 data-i18n="vision.title"></h2>
+            <p data-i18n="vision.copy"></p>
+          </article>
+          <article class="vision-card reveal">
+            <span class="icon-mark">02</span>
+            <h2 data-i18n="mission.title"></h2>
+            <p data-i18n="mission.copy"></p>
+          </article>
+        </section>
+
+        <section class="section services" id="services">
+          <div class="section-head reveal">
+            <p class="section-kicker" data-i18n="services.kicker"></p>
+            <h2 data-i18n="services.title"></h2>
+          </div>
+          <div class="service-grid">
+            <article class="service-card reveal">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="Industrial workforce" />
+              <h3 data-i18n="services.items.0.title"></h3>
+              <p data-i18n="services.items.0.copy"></p>
+            </article>
+            <article class="service-card reveal">
+              <img src="https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=900&q=80" alt="Hospitality service staff" />
+              <h3 data-i18n="services.items.1.title"></h3>
+              <p data-i18n="services.items.1.copy"></p>
+            </article>
+            <article class="service-card reveal">
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Administrative team" />
+              <h3 data-i18n="services.items.2.title"></h3>
+              <p data-i18n="services.items.2.copy"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section clients" id="clients">
+          <div class="section-head reveal">
+            <p class="section-kicker" data-i18n="clients.kicker"></p>
+            <h2 data-i18n="clients.title"></h2>
+          </div>
+          <div class="client-grid" id="clientGrid"></div>
+        </section>
+
+        <section class="section org-section" id="organization">
+          <div class="section-head reveal">
+            <p class="section-kicker" data-i18n="org.kicker"></p>
+            <h2 data-i18n="org.title"></h2>
+          </div>
+          <div class="org-chart reveal">
+            <div class="org-level ceo-level">
+              <div class="person-card">
+                <span data-i18n="org.ceo.role"></span>
+                <strong data-i18n="org.ceo.name"></strong>
+              </div>
+            </div>
+            <div class="org-level leaders">
+              <div class="person-card"><span data-i18n="org.level2.0.role"></span><strong data-i18n="org.level2.0.name"></strong></div>
+              <div class="person-card"><span data-i18n="org.level2.1.role"></span><strong data-i18n="org.level2.1.name"></strong></div>
+              <div class="person-card"><span data-i18n="org.level2.2.role"></span><strong data-i18n="org.level2.2.name"></strong></div>
+              <div class="person-card"><span data-i18n="org.level2.3.role"></span><strong data-i18n="org.level2.3.name"></strong></div>
+            </div>
+            <div class="org-level teams">
+              <div class="person-card small"><span data-i18n="org.level3.0"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.1"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.2"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.3"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.4"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.5"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.6"></span></div>
+              <div class="person-card small"><span data-i18n="org.level3.7"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section careers" id="careers">
+          <div class="career-copy reveal">
+            <p class="section-kicker" data-i18n="careers.kicker"></p>
+            <h2 data-i18n="careers.title"></h2>
+            <p data-i18n="careers.copy"></p>
+            <div class="contact-line">
+              <span data-i18n="contact.phoneLabel"></span>
+              <a href="tel:+97126660935">02 666 0935</a>
+            </div>
+          </div>
+          <form class="application-form reveal" id="applicationForm">
+            <label>
+              <span data-i18n="form.name"></span>
+              <input type="text" id="applicantName" required autocomplete="name" />
+            </label>
+            <label>
+              <span data-i18n="form.email"></span>
+              <input type="email" id="applicantEmail" required autocomplete="email" />
+            </label>
+            <label>
+              <span data-i18n="form.phone"></span>
+              <input type="tel" id="applicantPhone" required autocomplete="tel" />
+            </label>
+            <label>
+              <span data-i18n="form.position"></span>
+              <input type="text" id="applicantPosition" required />
+            </label>
+            <label class="full">
+              <span data-i18n="form.message"></span>
+              <textarea id="applicantMessage" rows="4"></textarea>
+            </label>
+            <label class="file-label full">
+              <span data-i18n="form.cv"></span>
+              <input type="file" id="applicantCv" accept=".pdf,.doc,.docx" required />
+              <small data-i18n="form.cvNote"></small>
+            </label>
+            <button class="primary-btn full" type="submit" data-i18n="form.submit"></button>
+            <p class="form-note full" id="formNote" data-i18n="form.note"></p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <img src="assets/logo-placeholder.svg" alt="PureTalent logo" />
+        <div>
+          <strong>PureTalent</strong>
+          <p data-i18n="footer.copy"></p>
+        </div>
+        <a href="mailto:ifo@puretalent.ae">ifo@puretalent.ae</a>
+      </footer>
     </div>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative h-screen flex flex-col justify-center px-6 lg:px-20 overflow-hidden">
-        <!-- Cinematic Background Video with Fallback -->
-        <div class="video-wrapper">
-            <video autoplay muted loop playsinline id="bgVideo">
-                <!-- Premium Corporate Visual Loop placeholder. -->
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-business-team-in-a-modern-office-41584-large.mp4" type="video/mp4">
-            </video>
-            <div class="video-overlay"></div>
-        </div>
-        
-        <!-- Particle Engine Canvas -->
-        <canvas id="networkCanvas"></canvas>
+    <dialog class="client-modal" id="clientModal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <div class="modal-logo" id="modalLogo"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <dl>
+        <div><dt data-i18n="modal.sector"></dt><dd id="modalSector"></dd></div>
+        <div><dt data-i18n="modal.scope"></dt><dd id="modalScope"></dd></div>
+      </dl>
+    </dialog>
 
-        <div class="relative z-10 max-w-5xl mt-20">
-            <div class="flex items-center gap-4 mb-6 reveal-elem">
-                <span class="w-12 h-[1px] bg-primary"></span>
-                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold" data-i18n="hero_subtitle">قيادة الموارد البشرية</span>
-            </div>
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.1] uppercase reveal-elem">
-                <span class="block text-white" data-i18n="hero_title_1">هندسة الكوادر</span>
-                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400" data-i18n="hero_title_2">الاستراتيجية</span>
-                <span class="block text-gray-400 text-3xl md:text-5xl mt-2 font-light" data-i18n="hero_title_3">للمشاريع السيادية</span>
-            </h1>
-            <p class="mt-8 text-lg text-gray-300 max-w-2xl font-light leading-relaxed reveal-elem" data-i18n="hero_desc">
-                المنصة الرائدة في دولة الإمارات لتوريد وإدارة القوى العاملة المؤسسية. نربط كبرى الكيانات الحكومية والخاصة بنخبة الكفاءات التشغيلية العالمية ضمن أطر الامتثال التام.
-            </p>
-            
-            <div class="mt-12 flex flex-wrap gap-6 reveal-elem">
-                <a href="#services" class="premium-card px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] hover-target group inline-flex items-center gap-3">
-                    <span data-i18n="hero_btn_1">استكشاف القدرات</span>
-                    <i class="fa-solid fa-arrow-left group-hover:-translate-x-2 transition-transform rtl-icon"></i>
-                </a>
-                <a href="#join" class="border border-white/20 px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all hover-target" data-i18n="hero_btn_2">
-                    بوابة التوظيف
-                </a>
-            </div>
-        </div>
+    <section class="chatbot-widget" id="chatbotWidget" aria-label="PureTalent assistant">
+      <button class="chatbot-launcher" id="chatbotLauncher" type="button" aria-expanded="false">
+        <span class="chatbot-launcher-mark">PT</span>
+        <span class="chatbot-launcher-text" data-chat="launcher"></span>
+      </button>
 
-        <!-- Floating Stat Block overlay -->
-        <div class="absolute bottom-12 left-6 lg:left-20 z-10 hidden md:grid grid-cols-4 gap-8 max-w-4xl border-t border-white/10 pt-6 reveal-elem w-2/3">
+      <div class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
+        <div class="chatbot-head">
+          <div class="chatbot-identity">
+            <span class="chatbot-avatar">PT</span>
             <div>
-                <div class="text-3xl font-black text-primary count-up" data-target="5000">0</div>
-                <div class="text-[9px] uppercase tracking-widest text-gray-500 font-mono" data-i18n="float_stat_1">Elite Employees</div>
+              <strong data-chat="title"></strong>
+              <small data-chat="status"></small>
             </div>
-            <div>
-                <div class="text-3xl font-black text-white count-up" data-target="120">0</div>
-                <div class="text-[9px] uppercase tracking-widest text-gray-500 font-mono" data-i18n="float_stat_2">Global Clients</div>
-            </div>
-            <div>
-                <div class="text-3xl font-black text-white count-up" data-target="15">0</div>
-                <div class="text-[9px] uppercase tracking-widest text-gray-500 font-mono" data-i18n="float_stat_3">Industries Managed</div>
-            </div>
-            <div>
-                <div class="text-3xl font-black text-primary count-up" data-target="98">0</div>
-                <div class="text-[9px] uppercase tracking-widest text-gray-500 font-mono" data-i18n="float_stat_4">Retention Success</div>
-            </div>
+          </div>
+          <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Close chat">×</button>
         </div>
 
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 right-10 flex flex-col items-center gap-2 reveal-elem opacity-50">
-            <span class="text-[9px] uppercase tracking-widest font-mono" data-i18n="scroll_down">Scroll</span>
-            <div class="w-[1px] h-12 bg-white/20 overflow-hidden relative">
-                <div class="w-full h-1/2 bg-primary absolute top-0 left-0 animate-[scrollLine_2s_ease-in-out_infinite]"></div>
-            </div>
-        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-suggestions" id="chatbotSuggestions"></div>
+
+        <form class="chatbot-form" id="chatbotForm">
+          <input id="chatbotInput" type="text" autocomplete="off" data-chat-placeholder="placeholder" />
+          <button type="submit" data-chat="send"></button>
+        </form>
+      </div>
     </section>
 
-    <!-- About Us Section -->
-    <section id="about" class="py-32 relative bg-bg-dark border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16 grid lg:grid-cols-2 gap-20 items-center">
-            <div class="space-y-8">
-                <span class="text-primary text-xs font-mono uppercase tracking-[0.3em]" data-i18n="about_subtitle">إرث التميز التشغيلي</span>
-                <h2 class="text-3xl md:text-5xl font-bold uppercase leading-tight reveal-text">
-                    <span data-i18n="about_h2">معيار جديد في</span><br>
-                    <span class="text-primary" data-i18n="about_h2_2">الإدارة التشغيلية</span>
-                </h2>
-                <p class="text-gray-400 font-light leading-relaxed text-lg" data-i18n="about_p1">
-                    تتجاوز PURE TALENT المفهوم التقليدي للتوظيف. نحن نمثل ذراعاً استراتيجياً للمؤسسات الكبرى، نقدم حلولاً لوجستية متكاملة تضمن استمرارية الأعمال بأعلى كفاءة ممكنة.
-                </p>
-                
-                <div class="grid grid-cols-2 gap-8 pt-8 border-t border-white/10">
-                    <div>
-                        <div class="text-4xl font-black text-primary mb-2 count-up" data-target="15000">0</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500" data-i18n="stat_1">كادر بشري مُدار</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-black text-primary mb-2 count-up" data-target="45">0</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500" data-i18n="stat_2">مشروع عملاق</div>
-                    </div>
-                </div>
-
-                <!-- Animated Corporate Timeline -->
-                <div class="pt-8 border-t border-white/10 space-y-4">
-                    <div class="flex items-start gap-4">
-                        <span class="text-primary font-black font-mono">2018</span>
-                        <div>
-                            <h4 class="text-sm font-bold text-white" data-i18n="tm_1_title">التأسيس العسكري للمشروعات</h4>
-                            <p class="text-xs text-gray-500" data-i18n="tm_1_desc">بدأت العمليات في أبوظبي لدعم البنية التحتية السيادية في دولة الإمارات.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <span class="text-primary font-black font-mono">2022</span>
-                        <div>
-                            <h4 class="text-sm font-bold text-white" data-i18n="tm_2_title">التوسع اللوجستي والخدمي</h4>
-                            <p class="text-xs text-gray-500" data-i18n="tm_2_desc">إطلاق خدمات إدارة المرافق والأمن التكاملي واللوجستيات لـ 80 كيان شريك.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="relative space-y-8">
-                <div class="relative">
-                    <div class="absolute -inset-4 border border-primary/30 transform rotate-2"></div>
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Corporate" class="relative z-10 w-full h-[420px] object-cover grayscale hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute bottom-8 right-8 z-20 bg-black/80 backdrop-blur border-l-2 border-primary p-6 lang-ar-border">
-                        <p class="text-sm font-bold text-white uppercase tracking-widest" data-i18n="iso_cert">معتمدون دولياً ISO 9001</p>
-                    </div>
-                </div>
-
-                <!-- CEO Message Card with gold boundary -->
-                <div class="premium-card p-6 border-l-4 border-primary bg-glass-bg">
-                    <p class="italic text-gray-300 text-sm leading-relaxed" data-i18n="ceo_msg">"نحن لا نقدم مجرد عمالة، نحن نهيكل ركائز بشرية مستدامة تدعم تطلعات شركائنا التشغيلية وتدعم عجلة الاقتصاد الوطني للإمارات."</p>
-                    <div class="mt-4 flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black">CEO</div>
-                        <div>
-                            <h5 class="text-xs font-black text-white font-mono">BOARD OF DIRECTORS</h5>
-                            <p class="text-[9px] uppercase tracking-widest text-primary font-mono">PURE TALENT EXECUTIVE OFFICE</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vision & Mission Section -->
-    <section id="vision" class="py-32 bg-[#060606] relative border-t border-white/5 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16 grid md:grid-cols-2 gap-12 relative z-10">
-            <div class="premium-card p-12 group hover-target flex flex-col justify-between h-[380px]" data-aos="fade-up">
-                <div>
-                    <i class="fa-solid fa-eye text-4xl text-primary mb-6 block"></i>
-                    <h3 class="text-2xl font-black uppercase text-white mb-4" data-i18n="vis_title">رؤيتنا الاستراتيجية</h3>
-                    <p class="text-gray-400 font-light leading-relaxed text-sm" data-i18n="vis_desc">
-                        أن نكون الشريك الاستراتيجي الأكثر ثقة واعتمادية في دولة الإمارات لإدارة وتطوير الكوادر البشرية، ممهدين الطريق لبناء مستقبل مستدام وقيادة النهضة التنموية العملاقة.
-                    </p>
-                </div>
-                <div class="border-t border-white/5 pt-4 text-[10px] tracking-widest text-primary uppercase font-mono">
-                    Horizon Strategy 2030
-                </div>
-            </div>
-
-            <div class="premium-card p-12 group hover-target flex flex-col justify-between h-[380px]" data-aos="fade-up" data-aos-delay="150">
-                <div>
-                    <i class="fa-solid fa-bullseye text-4xl text-white group-hover:text-primary transition-colors mb-6 block"></i>
-                    <h3 class="text-2xl font-black uppercase text-white mb-4" data-i18n="mis_title">رسالتنا التشغيلية</h3>
-                    <p class="text-gray-400 font-light leading-relaxed text-sm" data-i18n="mis_desc">
-                        توفير بنية تحتية متكاملة لخدمات القوى العاملة تعتمد على الجودة الفائقة، الامتثال القانوني المطلق، والسرعة الفائقة في تقديم الخدمات بما يحقق تطلعات شركائنا.
-                    </p>
-                </div>
-                <div class="border-t border-white/5 pt-4 text-[10px] tracking-widest text-gray-500 uppercase font-mono">
-                    Absolute Execution Matrix
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section id="pillars" class="py-32 relative bg-bg-dark border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16">
-            <div class="text-center mb-24 reveal-elem">
-                <span class="text-primary text-xs font-bold uppercase tracking-[0.3em] block mb-4" data-i18n="w_subtitle">الركائز الاستراتيجية</span>
-                <h2 class="text-4xl md:text-5xl font-black uppercase" data-i18n="w_title">لماذا PURE TALENT؟</h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="premium-card p-8 group">
-                    <i class="fa-solid fa-users-gear text-3xl text-primary mb-6 block"></i>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="pil_1_title">Experienced Workforce</h3>
-                    <p class="text-xs text-gray-500 leading-relaxed" data-i18n="pil_1_desc">كوادر بشرية ذات خبرات ممتدة تم اختبارها بعناية لضمان أقصى كفاءة ميدانية للمشروعات.</p>
-                </div>
-                <div class="premium-card p-8 group">
-                    <i class="fa-solid fa-bolt text-3xl text-primary mb-6 block"></i>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="pil_2_title">Fast Deployment</h3>
-                    <p class="text-xs text-gray-500 leading-relaxed" data-i18n="pil_2_desc">منظومة تعبئة وتجهيز لوجستية فائقة السرعة قادرة على تلبية الاحتياجات الحرجة بكفاءة.</p>
-                </div>
-                <div class="premium-card p-8 group">
-                    <i class="fa-solid fa-headset text-3xl text-primary mb-6 block"></i>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="pil_3_title">24/7 Support</h3>
-                    <p class="text-xs text-gray-500 leading-relaxed" data-i18n="pil_3_desc">مركز دعم تشغيلي دائم يعمل على مدار الساعة لخدمة وإدارة الكوادر والمشروعات وحل المشكلات فورياً.</p>
-                </div>
-                <div class="premium-card p-8 group">
-                    <i class="fa-solid fa-user-tie text-3xl text-primary mb-6 block"></i>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="pil_4_title">Professional Management</h3>
-                    <p class="text-xs text-gray-500 leading-relaxed" data-i18n="pil_4_desc">فرق إدارية متخصصة تشرف على تلبية معايير الجودة والإعاشة والتنقلات للكوادر المدارة.</p>
-                </div>
-                <div class="premium-card p-8 group">
-                    <i class="fa-solid fa-scale-balanced text-3xl text-primary mb-6 block"></i>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="pil_5_title">UAE Compliance</h3>
-                    <p class="text-xs text-gray-500 leading-relaxed" data-i18n="pil_5_desc">التزام صارم بكافة لوائح وزارة الموارد البشرية والتوطين (MOHRE) ونظام حماية الأجور (WPS).</p>
-                </div>
-                <div class="premium-card p-8 group">
-                    <i class="fa-solid fa-sliders text-3xl text-primary mb-6 block"></i>
-                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="pil_6_title">Customized Solutions</h3>
-                    <p class="text-xs text-gray-500 leading-relaxed" data-i18n="pil_6_desc">حلول هيكلية مفصلة بالكامل لتتوافق مع الميزانية والجدول الزمني المحدد للمشروعات الشريكة.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Operational Capabilities (Services) -->
-    <section id="services" class="py-32 relative bg-[#060606] border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16">
-            <div class="text-center mb-20 reveal-elem">
-                <span class="text-primary text-xs font-bold uppercase tracking-[0.3em] block mb-4" data-i18n="srv_subtitle">القدرات التنفيذية</span>
-                <h2 class="text-4xl md:text-5xl font-black uppercase" data-i18n="srv_title">النطاق التشغيلي</h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="servicesGrid">
-                <!-- Services are dynamically generated and populated via JS to support rich detail configurations -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Leadership Matrix (Org Chart) -->
-    <section id="structure" class="py-32 relative bg-bg-dark border-t border-white/5 overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full bg-primary/5 blur-[150px] rounded-full pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
-            <div class="reveal-elem mb-24">
-                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter" data-i18n="org_title">مصفوفة القيادة المؤسسية</h2>
-                <p class="text-gray-500 mt-4 text-xs uppercase tracking-[0.4em] font-mono" data-i18n="org_subtitle">Operational Hierarchy & Command Matrix</p>
-            </div>
-
-            <div class="relative flex flex-col items-center gap-20 w-full" id="orgChartContainer">
-                <svg class="tree-connector" id="matrixSvg"></svg>
-
-                <!-- Layer 1: CEO -->
-                <div class="org-node ceo premium-card p-6 w-72 hover-target" id="node-ceo" onclick="showNodeDetails('ceo')">
-                    <div class="w-16 h-16 rounded-full bg-black mx-auto mb-4 overflow-hidden border-2 border-primary relative">
-                        <svg viewBox="0 0 100 100" class="w-full h-full p-2 opacity-60"><path fill="#C04F15" d="M50 10A20 20 0 0 0 30 30a20 20 0 0 0 20 20 20 20 0 0 0 20-20A20 20 0 0 0 50 10zm0 45C33 55 10 65 10 85v5h80v-5c0-20-23-30-40-30z"/></svg>
-                    </div>
-                    <h4 class="font-black text-white uppercase text-sm" data-i18n="ceo_name">مجلس الإدارة التنفيذي</h4>
-                    <p class="text-[9px] text-primary uppercase font-mono mt-1 tracking-widest" data-i18n="ceo_role">Sovereign Authority</p>
-                </div>
-
-                <!-- Layer 2: 4 Department Heads -->
-                <div class="w-full grid grid-cols-2 lg:flex lg:justify-between gap-4 px-4 z-10" id="layer-heads">
-                    <!-- Injected via JS -->
-                </div>
-
-                <!-- Layer 3: 12 Team Leads -->
-                <div class="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6 px-4 z-10" id="layer-leads">
-                    <!-- Injected via JS -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Our Clients Section -->
-    <section id="clients" class="py-32 relative bg-[#060606] border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16">
-            <div class="text-center mb-20 reveal-elem">
-                <span class="text-primary text-xs font-bold uppercase tracking-[0.3em] block mb-4" data-i18n="clients_subtitle">تحالفات موثوقة</span>
-                <h2 class="text-4xl md:text-5xl font-black uppercase" data-i18n="clients_title">شركاء النجاح المؤسسي</h2>
-            </div>
-
-            <!-- Client Logos Matrix Grid -->
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" id="clientsGrid">
-                <!-- Dynamically generated logo cards with grayscale/color switcher -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="py-32 relative bg-bg-dark border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
-                <div>
-                    <span class="text-primary text-xs font-bold uppercase tracking-[0.3em] block mb-4" data-i18n="gal_subtitle">عملياتنا على الأرض</span>
-                    <h2 class="text-4xl font-black uppercase" data-i18n="gal_title">المعرض التشغيلي</h2>
-                </div>
-                <!-- Filter Buttons -->
-                <div class="flex flex-wrap gap-3 font-mono text-xs uppercase tracking-wider" id="galleryFilters">
-                    <button class="border border-primary bg-primary text-white px-4 py-2 hover-target" onclick="filterGallery('all')" id="filter-all" data-i18n="gal_all">الكل</button>
-                    <button class="border border-white/10 px-4 py-2 hover:border-primary text-gray-400 hover:text-white hover-target" onclick="filterGallery('manpower')" id="filter-manpower" data-i18n="gal_manpower">الكوادر</button>
-                    <button class="border border-white/10 px-4 py-2 hover:border-primary text-gray-400 hover:text-white hover-target" onclick="filterGallery('security')" id="filter-security" data-i18n="gal_security">الأمن</button>
-                    <button class="border border-white/10 px-4 py-2 hover:border-primary text-gray-400 hover:text-white hover-target" onclick="filterGallery('facility')" id="filter-facility" data-i18n="gal_facility">المرافق</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
-                <!-- Injected via JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Elite Recruitment Portal (Form to Gmail Dispatcher) -->
-    <section id="join" class="py-32 bg-[#050505] relative overflow-hidden border-t border-white/5">
-        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-5 gap-16 items-start">
-            <div class="lg:col-span-2 reveal-elem">
-                <span class="text-primary text-xs font-bold uppercase tracking-[0.3em] block mb-4" data-i18n="join_subtitle">بوابة النخبة</span>
-                <h2 class="text-4xl font-black uppercase mb-6" data-i18n="join_title">الاستقطاب الاستراتيجي</h2>
-                <p class="text-gray-400 font-light text-sm leading-relaxed mb-8" data-i18n="join_desc">
-                    نحن لا نوظف باحثين عن عمل، نحن نستقطب قادة وخبراء لدعم منظومة تشغيلية صارمة. يرجى تعبئة المصفوفة البيانية أدناه، وسيقوم نظامنا بتجهيز بروتوكول اتصال آمن عبر بريدك الإلكتروني لضمان خصوصية بياناتك وملفك التعريفي.
-                </p>
-                
-                <div class="space-y-6">
-                    <div class="flex items-center gap-4 text-sm text-gray-300 premium-card p-4">
-                        <i class="fa-solid fa-envelope text-primary text-xl"></i> 
-                        <span class="font-mono">info@puretalent.ae</span>
-                    </div>
-                    <div class="flex items-center gap-4 text-sm text-gray-300 premium-card p-4">
-                        <i class="fa-solid fa-shield-halved text-primary text-xl"></i> 
-                        <span data-i18n="join_secure">تشفير وحماية البيانات وفق معايير GDPR</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-3 premium-card p-8 lg:p-12 reveal-elem relative z-10">
-                <form id="cvDispatcherForm" class="space-y-2">
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="input-group">
-                            <input type="text" id="f_name" required autocomplete="off">
-                            <label data-i18n="lbl_name">الاسم الثلاثي المعتمد</label>
-                        </div>
-                        <div class="input-group">
-                            <input type="tel" id="f_phone" required autocomplete="off" dir="ltr">
-                            <label data-i18n="lbl_phone">رقم الاتصال (مع الرمز الدولي)</label>
-                        </div>
-                    </div>
-                    <div class="input-group mt-8">
-                        <input type="text" id="f_role" required autocomplete="off">
-                        <label data-i18n="lbl_role">التخصص / المسمى الوظيفي الدقيق</label>
-                    </div>
-                    
-                    <div class="mt-8 mb-10">
-                        <div class="file-upload-wrapper group" id="dropZone">
-                            <input type="file" id="f_cv" class="file-upload-input" accept=".pdf,.doc,.docx" onchange="updateFileName(this)">
-                            <i class="fa-solid fa-file-pdf text-4xl text-gray-600 group-hover:text-primary transition-colors mb-4"></i>
-                            <p class="text-sm text-gray-300 font-bold mb-1" id="fileNameDisplay" data-i18n="lbl_file">تأكيد جاهزية السيرة الذاتية (PDF)</p>
-                            <p class="text-[10px] text-gray-500 uppercase tracking-widest" data-i18n="lbl_file_sub">النظام سيطلب منك إرفاقها بريدياً في الخطوة التالية</p>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full bg-primary text-white py-5 font-black uppercase text-sm tracking-[0.2em] hover:bg-white hover:text-black transition-colors duration-300 hover-target flex justify-center items-center gap-3">
-                        <span data-i18n="btn_dispatch">تهيئة بروتوكول الإرسال</span>
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Us Section -->
-    <section id="contact" class="py-32 relative bg-bg-dark border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 lg:px-16 grid lg:grid-cols-5 gap-16 items-start">
-            <div class="lg:col-span-2 space-y-8">
-                <div>
-                    <span class="text-primary text-xs font-bold uppercase tracking-[0.3em] block mb-4" data-i18n="con_subtitle">الوصول المباشر</span>
-                    <h2 class="text-4xl font-black uppercase" data-i18n="con_title">المكتب الرئيسي</h2>
-                </div>
-                <p class="text-gray-400 font-light text-sm leading-relaxed" data-i18n="con_desc">
-                    يمكن لشركائنا زيارتنا أو التنسيق معنا لمناقشة التوريد الموسع للكوادر والمرافق الأمنية والإنشائية الفاخرة.
-                </p>
-
-                <div class="space-y-6">
-                    <div class="flex items-center gap-4 premium-card p-4">
-                        <i class="fa-solid fa-location-dot text-primary text-xl"></i>
-                        <div>
-                            <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="lbl_addr_hq">الموقع المركزي</h4>
-                            <p class="text-xs text-gray-500 font-mono mt-1">ADGM Square, Al Maryah Island, Abu Dhabi, UAE</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-4 premium-card p-4">
-                        <i class="fa-solid fa-phone text-primary text-xl"></i>
-                        <div>
-                            <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="lbl_phone_hq">خط الدعم الإداري</h4>
-                            <p class="text-xs text-gray-500 font-mono mt-1">+971 2 444 8899</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Minimalistic Location Illustration Schematic -->
-                <div class="border border-white/5 p-6 geo-matrix relative">
-                    <div class="absolute top-2 right-2 font-mono text-[8px] text-gray-500">RADAR HUB // EMIRATES COORDINATES</div>
-                    <h4 class="text-xs font-bold text-primary font-mono">// ABU DHABI CENTRAL ADGM</h4>
-                    <p class="text-[10px] text-gray-400 mt-2">24.5024° N, 54.3872° E</p>
-                    <div class="w-full h-12 border-b border-primary/20 flex items-center justify-between mt-4">
-                        <span class="text-[9px] text-gray-500 font-mono">ADGM SQUARE</span>
-                        <div class="w-3 h-3 bg-primary rounded-full animate-ping"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-3 premium-card p-8 lg:p-12 relative z-10">
-                <form id="contactForm" class="space-y-6">
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="input-group">
-                            <input type="text" id="c_name" required autocomplete="off">
-                            <label data-i18n="lbl_con_name">الاسم / اسم المؤسسة</label>
-                        </div>
-                        <div class="input-group">
-                            <input type="email" id="c_email" required autocomplete="off">
-                            <label data-i18n="lbl_con_email">البريد الإلكتروني المعتمد</label>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <input type="text" id="c_subject" required autocomplete="off">
-                        <label data-i18n="lbl_con_subject">الموضوع</label>
-                    </div>
-                    <div class="input-group">
-                        <textarea id="c_message" required rows="4"></textarea>
-                        <label data-i18n="lbl_con_message">الرسالة أو تفاصيل الاحتياجات البشرية</label>
-                    </div>
-
-                    <button type="submit" class="w-full bg-primary text-white py-5 font-black uppercase text-sm tracking-[0.2em] hover:bg-white hover:text-black transition-colors duration-300 hover-target flex justify-center items-center gap-3">
-                        <span data-i18n="btn_con_send">إرسال الاستفسار</span>
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Enterprise Footer -->
-    <footer class="bg-black pt-20 pb-10 border-t border-white/10 relative z-20">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
-            <div class="md:col-span-2">
-                <span class="text-2xl font-black tracking-[0.2em] uppercase text-white mb-6 block">PURE<span class="text-primary">TALENT</span></span>
-                <p class="text-gray-500 text-xs leading-loose max-w-sm" data-i18n="footer_desc">
-                    الكيان السيادي الأبرز في إدارة وتوريد القوى العاملة المؤسسية في دولة الإمارات العربية المتحدة. نلتزم بأعلى معايير الجودة التشغيلية والامتثال القانوني.
-                </p>
-            </div>
-            <div>
-                <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6" data-i18n="footer_links">الوصول السريع</h4>
-                <ul class="space-y-4 text-xs text-gray-400">
-                    <li><a href="#about" class="hover:text-primary transition-colors uppercase hover-target" data-i18n="nav_about">عن المؤسسة</a></li>
-                    <li><a href="#services" class="hover:text-primary transition-colors uppercase hover-target" data-i18n="nav_services">القدرات التشغيلية</a></li>
-                    <li><a href="#structure" class="hover:text-primary transition-colors uppercase hover-target" data-i18n="nav_structure">الهيكل التنظيمي</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-6" data-i18n="footer_contact">القيادة المركزية</h4>
-                <ul class="space-y-4 text-xs text-gray-400 font-mono">
-                    <li>ADGM Square, Al Maryah Island</li>
-                    <li>Abu Dhabi, UAE</li>
-                    <li class="text-primary">info@puretalent.ae</li>
-                </ul>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-gray-600 uppercase tracking-widest font-mono">
-            <p>&copy; 2026 PURE TALENT HOLDINGS. ALL RIGHTS RESERVED.</p>
-            <div class="flex gap-4 text-sm">
-                <a href="#" class="hover:text-primary transition-colors hover-target"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" class="hover:text-primary transition-colors hover-target"><i class="fa-solid fa-envelope"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Custom Modal Structure -->
-    <div class="custom-modal" id="sysModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
-            <div id="modalBody" class="text-center">
-                <!-- Dynamically injected content -->
-            </div>
-        </div>
-    </div>
-
-    <!-- CORE APPLICATION LOGIC -->
-    <script>
-        // Massive Localization Dictionary (i18n)
-        const i18n = {
-            ar: {
-                tagline: "إدارة الكوادر السيادية", nav_home: "الرئيسية", nav_about: "عن المؤسسة", nav_why: "لماذا نحن", nav_services: "القدرات التشغيلية", nav_structure: "مصفوفة القيادة", nav_clients: "عملاؤنا", nav_gallery: "المعرض التشغيلي", nav_join: "بوابة التوظيف", nav_footer: "سوق أبوظبي العالمي",
-                hero_subtitle: "قيادة الموارد البشرية", hero_title_1: "هندسة الكوادر", hero_title_2: "الاستراتيجية", hero_title_3: "للمشاريع السيادية",
-                hero_desc: "المنصة الرائدة في دولة الإمارات لتوريد وإدارة القوى العاملة المؤسسية. نربط كبرى الكيانات الحكومية والخاصة بنخبة الكفاءات التشغيلية العالمية ضمن أطر الامتثال التام.",
-                hero_btn_1: "استكشاف القدرات", hero_btn_2: "بوابة التوظيف", scroll_down: "التمرير للأسفل",
-                float_stat_1: "كادر بشري معتمد", float_stat_2: "شركاء استراتيجيين", float_stat_3: "قطاع أعمال مدار", float_stat_4: "معدل استبقاء الكوادر",
-                about_subtitle: "إرث التميز التشغيلي", about_h2: "معيار جديد في", about_h2_2: "الإدارة التشغيلية", about_p1: "تتجاوز PURE TALENT المفهوم التقليدي للتوظيف. نحن نمثل ذراعاً استراتيجياً للمؤسسات الكبرى، نقدم حلولاً لوجستية متكاملة تضمن استمرارية الأعمال بأعلى كفاءة ممكنة وفق معايير صارمة.",
-                stat_1: "كادر بشري مُدار", stat_2: "مشروع عملاق", iso_cert: "معتمدون دولياً ISO 9001",
-                tm_1_title: "التأسيس العسكري للمشروعات", tm_1_desc: "بدأت العمليات في أبوظبي لدعم البنية التحتية السيادية في دولة الإمارات.",
-                tm_2_title: "التوسع اللوجستي والخدمي", tm_2_desc: "إطلاق خدمات إدارة المرافق والأمن التكاملي واللوجستيات لـ 80 كيان شريك.",
-                ceo_msg: '"نحن لا نقدم مجرد عمالة، نحن نهيكل ركائز بشرية مستدامة تدعم تطلعات شركائنا التشغيلية وتدعم عجلة الاقتصاد الوطني للإمارات."',
-                vis_title: "رؤيتنا الاستراتيجية", vis_desc: "أن نكون الشريك الاستراتيجي الأكثر ثقة واعتمادية في دولة الإمارات لإدارة وتطوير الكوادر البشرية، ممهدين الطريق لبناء مستقبل مستدام وقيادة النهضة التنموية العملاقة.",
-                mis_title: "رسالتنا التشغيلية", mis_desc: "توفير بنية تحتية متكاملة لخدمات القوى العاملة تعتمد على الجودة الفائقة، الامتثال القانوني المطلق، والسرعة الفائقة في تقديم الخدمات بما يحقق تطلعات شركائنا.",
-                w_subtitle: "الركائز الاستراتيجية", w_title: "لماذا PURE TALENT؟",
-                pil_1_title: "كوادر خبيرة", pil_1_desc: "كوادر بشرية ذات خبرات ممتدة تم اختبارها بعناية لضمان أقصى كفاءة ميدانية للمشروعات.",
-                pil_2_title: "سرعة التعبئة والتشغيل", pil_2_desc: "منظومة تعبئة وتجهيز لوجستية فائقة السرعة قادرة على تلبية الاحتياجات الحرجة بكفاءة.",
-                pil_3_title: "دعم على مدار الساعة", pil_3_desc: "مركز دعم تشغيلي دائم يعمل على مدار الساعة لخدمة وإدارة الكوادر والمشروعات وحل المشكلات فورياً.",
-                pil_4_title: "إدارة تشغيلية محترفة", pil_4_desc: "فرق إدارية متخصصة تشرف على تلبية معايير الجودة والإعاشة والتنقلات للكوادر المدارة.",
-                pil_5_title: "امتثال كامل للأنظمة", pil_5_desc: "التزام صارم بكافة لوائح وزارة الموارد البشرية والتوطين (MOHRE) ونظام حماية الأجور (WPS).",
-                pil_6_title: "حلول مفصلة", pil_6_desc: "حلول هيكلية مفصلة بالكامل لتتوافق مع الميزانية والجدول الزمني المحدد للمشروعات الشريكة.",
-                srv_subtitle: "القدرات التنفيذية", srv_title: "النطاق التشغيلي",
-                org_title: "مصفوفة القيادة المؤسسية", org_subtitle: "الهيكل التشغيلي ومراكز القيادة", 
-                ceo_name: "مجلس الإدارة التنفيذي", ceo_role: "السلطة التنفيذية العليا",
-                clients_subtitle: "تحالفات موثوقة", clients_title: "شركاء النجاح المؤسسي",
-                gal_subtitle: "عملياتنا على الأرض", gal_title: "المعرض التشغيلي", gal_all: "الكل", gal_manpower: "الكوادر", gal_security: "الأمن", gal_facility: "المرافق",
-                join_subtitle: "بوابة النخبة", join_title: "الاستقطاب الاستراتيجي", join_desc: "نحن لا نوظف باحثين عن عمل، نحن نستقطب قادة وخبراء لدعم منظومة تشغيلية صارمة. يرجى تعبئة المصفوفة البيانية أدناه، وسيقوم نظامنا بتجهيز بروتوكول اتصال آمن عبر بريدك الإلكتروني.",
-                join_secure: "تشفير وحماية البيانات وفق بروتوكولات صارمة",
-                lbl_name: "الاسم الثلاثي المعتمد", lbl_phone: "رقم الاتصال (مع الرمز الدولي)", lbl_role: "التخصص / المسمى الوظيفي الدقيق", lbl_file: "تأكيد جاهزية السيرة الذاتية (PDF)", lbl_file_sub: "النظام سيطلب منك إرفاقها بريدياً في الخطوة التالية",
-                btn_dispatch: "تهيئة بروتوكول الإرسال", 
-                con_subtitle: "الوصول المباشر", con_title: "المكتب الرئيسي", con_desc: "يمكن لشركائنا زيارتنا أو التنسيق معنا لمناقشة التوريد الموسع للكوادر والمرافق الأمنية والإنشائية الفاخرة.",
-                lbl_addr_hq: "الموقع المركزي", lbl_phone_hq: "خط الدعم الإداري", 
-                lbl_con_name: "الاسم / اسم المؤسسة", lbl_con_email: "البريد الإلكتروني المعتمد", lbl_con_subject: "الموضوع", lbl_con_message: "الرسالة أو تفاصيل الاحتياجات البشرية",
-                btn_con_send: "إرسال الاستفسار",
-                footer_desc: "الكيان السيادي الأبرز في إدارة وتوريد القوى العاملة المؤسسية في دولة الإمارات العربية المتحدة. نلتزم بأعلى معايير الجودة.",
-                footer_links: "الوصول السريع", footer_contact: "القيادة المركزية", msg_redirect: "توجيه آمن للبريد", msg_attach_remind: "نظامنا قام بتجهيز الرسالة وتوجيهها لبريدنا الرسمي. يرجى التأكد من إرفاق ملف السيرة الذاتية (PDF) قبل ضغط زر الإرسال في تطبيق البريد الخاص بك.",
-                btn_understand: "مفهوم، انتقل للبريد"
-            },
-            en: {
-                tagline: "Sovereign Workforce", nav_home: "Home", nav_about: "Corporate", nav_why: "Why Us", nav_services: "Capabilities", nav_structure: "Command Matrix", nav_clients: "Clients", nav_gallery: "Gallery", nav_join: "Elite Portal", nav_footer: "Abu Dhabi Global Market",
-                hero_subtitle: "Human Capital Leadership", hero_title_1: "Engineering Elite", hero_title_2: "Workforce", hero_title_3: "For Gigaprojects",
-                hero_desc: "The premier platform in the UAE for enterprise workforce supply and management. We connect major government and private entities with elite global operational talent under strict compliance.",
-                hero_btn_1: "Explore Capabilities", hero_btn_2: "Recruitment Portal", scroll_down: "Scroll Down",
-                float_stat_1: "Certified Workforce", float_stat_2: "Strategic Partners", float_stat_3: "Managed Sectors", float_stat_4: "Workforce Retention",
-                about_subtitle: "Operational Legacy", about_h2: "A New Standard In", about_h2_2: "Operational Management", about_p1: "PURE TALENT goes beyond traditional recruitment. We act as a strategic arm for major corporations, providing integrated logistical solutions ensuring business continuity with peak efficiency.",
-                stat_1: "Managed Personnel", stat_2: "Gigaprojects", iso_cert: "ISO 9001 Certified",
-                tm_1_title: "Strategic Foundation", tm_1_desc: "Began operations in Abu Dhabi supporting sovereign infrastructure frameworks.",
-                tm_2_title: "Logistical Expansion", tm_2_desc: "Launched facilities management, integrated security, and heavy logistics for 80+ partners.",
-                ceo_msg: '"We do not merely supply manpower; we structure sustainable human pillars supporting our partners operational visions and driving the UAE national economy."',
-                vis_title: "Strategic Vision", vis_desc: "To be the most trusted strategic partner in the UAE for human capital development and management, paving the way for sustainable development and leading mega-industrial projects.",
-                mis_title: "Operational Mission", mis_desc: "Providing integrated workforce services based on extreme quality, absolute compliance, and high delivery speed to fulfill our partners aspirations.",
-                w_subtitle: "Strategic Pillars", w_title: "Why PURE TALENT?",
-                pil_1_title: "Experienced Workforce", pil_1_desc: "Sovereign personnel with deep expertise, carefully tested to guarantee operational excellence.",
-                pil_2_title: "Fast Deployment", pil_2_desc: "A rapid-deployment logistical staging setup capable of serving critical timeline frameworks.",
-                pil_3_title: "24/7 Operations Room", pil_3_desc: "Continuous service support operation handling emergency tasks, payroll, and welfare around the clock.",
-                pil_4_title: "Professional Management", pil_4_desc: "Specialized administrative panels regulating accommodation, transport, and overall workforce welfare.",
-                pil_5_title: "Ministry Compliance", pil_5_desc: "Absolute compliance with MOHRE directives, local labor law standards, and WPS regulations.",
-                pil_6_title: "Customized Frameworks", pil_6_desc: "Fully customized project execution setups designed to meet project budgetary alignments.",
-                srv_subtitle: "Executive Capabilities", srv_title: "Operational Scope",
-                org_title: "Corporate Command Matrix", org_subtitle: "Operational Hierarchy & Leadership", 
-                ceo_name: "Executive Board", ceo_role: "Supreme Executive Authority",
-                clients_subtitle: "Trusted Alliances", clients_title: "Corporate Partners",
-                gal_subtitle: "Operations Tracker", gal_title: "Operational Gallery", gal_all: "All", gal_manpower: "Workforce", gal_security: "Security", gal_facility: "Facilities",
-                join_subtitle: "Elite Portal", join_title: "Strategic Acquisition", join_desc: "We don't hire job seekers; we acquire leaders and experts. Fill out the matrix below, and our system will configure a secure communication protocol via your email to ensure data privacy.",
-                join_secure: "Data Encryption & Protection Protocols",
-                lbl_name: "Full Legal Name", lbl_phone: "Contact Number (Intl. Format)", lbl_role: "Exact Specialization / Role", lbl_file: "Confirm CV Readiness (PDF)", lbl_file_sub: "System will ask you to attach it in the next mail step",
-                btn_dispatch: "Initialize Dispatch Protocol", 
-                con_subtitle: "Direct Access", con_title: "Headquarters Office", con_desc: "Our partners can visit us directly or align with our corporate board to discuss massive workforce architectures.",
-                lbl_addr_hq: "Central HQ Location", lbl_phone_hq: "Support Line", 
-                lbl_con_name: "Full Name / Organization", lbl_con_email: "Corporate Email Address", lbl_con_subject: "Subject", lbl_con_message: "Message Details & Personnel Requirements",
-                btn_con_send: "Send Inquiry",
-                footer_desc: "The most prominent sovereign entity in enterprise workforce management in the UAE. Committed to the highest operational standards.",
-                footer_links: "Quick Access", footer_contact: "Central Command", msg_redirect: "Secure Mail Redirect", msg_attach_remind: "Our system has drafted the email to our official address. Please ensure you manually ATTACH YOUR CV (PDF) before clicking send in your email client.",
-                btn_understand: "Acknowledged, Proceed to Mail"
-            }
-        };
-
-        // --- STREAMING_CHUNK:Declaring massive 12 Services Data Array... ---
-        // Massive 12 Services Data Array
-        const servicesData = [
-            { icon: "fa-users", id: "s1", ar: { t: "التوريد المؤسسي", d: "توفير آلاف الكوادر المهنية المؤهلة للمشاريع الإنشائية والصناعية الكبرى." }, en: { t: "Enterprise Supply", d: "Providing thousands of qualified personnel for major construction and industrial projects." } },
-            { icon: "fa-user-shield", id: "s2", ar: { t: "الأمن والحماية", d: "أطقم أمنية عالية التدريب مرخصة (SIRA/DPS) لتأمين المنشآت الحساسة والفعاليات الكبرى." }, en: { t: "Security & Protection", d: "Highly trained, SIRA/DPS licensed security details for sensitive facilities and major events." } },
-            { icon: "fa-building", id: "s3", ar: { t: "إدارة المرافق", d: "تشغيل وصيانة المباني والمجمعات بمعايير فندقية وكفاءة هندسية عالية." }, en: { t: "Facility Management", d: "Operating and maintaining buildings with hotel-grade standards and engineering efficiency." } },
-            { icon: "fa-hard-hat", id: "s4", ar: { t: "الدعم الهندسي", d: "مهندسون وفنيون متخصصون في قطاعات الطاقة، النفط، والبنية التحتية." }, en: { t: "Engineering Support", d: "Specialized engineers and technicians for energy, oil, and infrastructure sectors." } },
-            { icon: "fa-truck-fast", id: "s5", ar: { t: "اللوجستيات والنقل", d: "إدارة سلاسل الإمداد، سائقو نقل ثقيل، ومشغلو معدات معتمدة." }, en: { t: "Logistics & Fleet", d: "Supply chain management, heavy transport drivers, and certified equipment operators." } },
-            { icon: "fa-bell-concierge", id: "s6", ar: { t: "الضيافة الفاخرة", d: "كوادر فندقية 5 نجوم لخدمة قصور الضيافة والمؤتمرات السيادية والمنتجعات." }, en: { t: "Luxury Hospitality", d: "5-star hotel staff serving hospitality palaces and sovereign conferences." } },
-            { icon: "fa-hammer", id: "s7", ar: { t: "الكوادر الإنشائية", d: "توفير فرق بناء، نجارين، حدادين وفنيي تشطيبات لمواقع العمل المعقدة." }, en: { t: "Construction Workforce", d: "Staging construction crews, carpenters, and finishing experts for intricate site structures." } },
-            { icon: "fa-warehouse", id: "s8", ar: { t: "إدارة المستودعات", d: "أخصائيو جرد وفنيو لوجستيات لإدارة المخازن الضخمة وسلاسل التوريد." }, en: { t: "Warehouse Operations", d: "Inventory managers and warehouse coordinators optimizing large logistical centers." } },
-            { icon: "fa-screwdriver-wrench", id: "s9", ar: { t: "الصيانة الفنية", d: "فرق صيانة وقائية وإصلاحات ميكانيكية وكهربائية وميكاترونكس للمصانع." }, en: { t: "Technical Maintenance", d: "Mechanical, electrical, and preventative maintenance crews keeping plants operative." } },
-            { icon: "fa-broom", id: "s10", ar: { t: "خدمات التنظيف الصناعي", d: "حلول تعقيم وتطهير صناعي متكاملة للمباني التجارية والمنشآت الحيوية." }, en: { t: "Industrial Cleaning", d: "Complete sanitization and high-level industrial cleaning for corporate structures." } },
-            { icon: "fa-briefcase", id: "s11", ar: { t: "الدعم الإداري والمالي", d: "موظفو استقبال، إداريون، ومساعدو محاسبة لإدارة تدفق العمل المكتبي." }, en: { t: "Corporate Support Staff", d: "Front desk managers, executive assistants, and accounts officers stabilizing workflows." } },
-            { icon: "fa-clapperboard", id: "s12", ar: { t: "إدارة الفعاليات الكبرى", d: "طواقم دعم فني وإداري لإطلاق وتأمين المعارض الدولية والمؤتمرات الكبرى." }, en: { t: "Mega-Events Support", d: "Shoring up international exhibitions and summits with complete administrative support." } }
-        ];
-
-        // --- STREAMING_CHUNK:Declaring interactive Org Chart Matrix hierarchy... -->
-        // Org Chart Data Structure (CEO + 4 Heads + 12 leads)
-const orgData = {
-    ceo: {
-        name: { ar: "سالم سعيد", en: "Saleem Saeed" },
-        role: { ar: "الرئيس التنفيذي", en: "Chief Executive Officer" }
-    },
-
-    heads: [
-        {
-            id: "h1",
-            ar: "كارولين بورتو",
-            en: "Carolin Burto",
-            icon: "fa-chart-line",
-            role: { ar: "المدير المالي", en: "Chief Financial Officer" }
-        },
-
-        {
-            id: "h2",
-            ar: "علي الخطيب",
-            en: "Ali Khatib",
-            icon: "fa-gears",
-            role: { ar: "مدير العمليات", en: "Operations Manager" }
-        },
-
-        {
-            id: "h3",
-            ar: "لطيفة الكثيري",
-            en: "Latifa Alkatheeri",
-            icon: "fa-briefcase",
-            role: { ar: "المدير العام", en: "General Manager" }
-        },
-
-        {
-            id: "h4",
-            ar: "سلوى بخيت",
-            en: "Salwa Bakheet",
-            icon: "fa-users",
-            role: { ar: "مدير الموارد البشرية", en: "HR Manager" }
-        }
-    ],
-
-    leads: [
-        { id: "l1", headId: "h1", ar: "أودارا", en: "Udara", role: { ar: "مدير الرواتب", en: "Payroll Manager" } },
-        { id: "l4", headId: "h2", ar: "محمد محمود", en: "Mohamed Mahmoud", role: { ar: "الإدارة", en: "Administration" } },
-
-
-        { id: "l5", headId: "h3", ar: "سهيل", en: "Suhail", role: { ar: "مدير التطوير", en: "Development Manager" } },
-        { id: "l7", headId: "h4", ar: "هُميان", en: "Humyan", role: { ar: "استقطاب المواهب", en: "Talent Acquisition" } },
-
-        { id: "l2", headId: "h1", ar: "بينوي", en: "Binoy", role: { ar: "المحاسبة", en: "Accounting" } },
-        { id: "l3", headId: "h2", ar: "أمير خان", en: "Amir Khan", role: { ar: "مشرف", en: "Supervisor" } },
-
-        { id: "l6", headId: "h3", ar: "غابي", en: "Gaby", role: { ar: "مدير الحسابات الرئيسية", en: "Key Account Manager" } },
-        { id: "l8", headId: "h4", ar: "سلطان", en: "Sultan", role: { ar: "مندوب العلاقات الحكومية", en: "PRO" } }
-    ]
-};
-        // Clients Data Array
- 
-const clientsData = [
-    { logo: "EMAAR", name: "Emaar Properties PJSC", arDesc: "الشريك الاستراتيجي لتوريد الفنيين والكوادر التشغيلية للمشروعات العقارية والمجمعات السكنية الفاخرة.", enDesc: "Strategic workforce partner supporting premium real estate developments and luxury residential communities." },
-
-    { logo: "ADNOC", name: "ADNOC Group", arDesc: "توفير المهندسين والفنيين المعتمدين لعمليات النفط والغاز البرية والبحرية.", enDesc: "Supplying certified engineers and technicians for onshore and offshore oil & gas operations." },
-
-    { logo: "TAQA", name: "TAQA Group", arDesc: "توفير الكوادر الفنية والتشغيلية المتخصصة لمشاريع الطاقة والمرافق الحيوية.", enDesc: "Delivering specialized operational and technical workforce for energy and utilities projects." },
-
-    { logo: "CARREFOUR", name: "Carrefour UAE", arDesc: "تقديم حلول التوظيف لقطاع التجزئة وإدارة المخازن وسلاسل الإمداد.", enDesc: "Providing workforce solutions for retail operations, warehousing, and supply chain management." },
-
-    { logo: "MOE", name: "Ministry of Education UAE", arDesc: "توفير الكوادر الإدارية والداعمة للمؤسسات التعليمية والمبادرات الحكومية.", enDesc: "Supplying administrative and support staff for educational institutions and government initiatives." },
-
-    { logo: "EGA", name: "Emirates Global Aluminium (EGA)", arDesc: "توفير الفنيين الصناعيين والكوادر المتخصصة لعمليات التصنيع والإنتاج الثقيلة.", enDesc: "Providing industrial technicians and specialized manpower for heavy manufacturing operations." },
-
-    { logo: "DMA", name: "Dubai Maritime Authority", arDesc: "تزويد القطاع البحري بكوادر تشغيل الموانئ والخدمات اللوجستية البحرية.", enDesc: "Supplying maritime operations personnel and port logistics specialists." },
-
-    { logo: "ADPORTS", name: "Abu Dhabi Ports", arDesc: "توفير مشغلي المعدات الثقيلة وفرق الدعم اللوجستي للموانئ والمناطق الصناعية.", enDesc: "Delivering heavy equipment operators and logistics support teams for ports and industrial zones." }
-];
-
-
-        // Gallery Data Array
-        const galleryData = [
-            { img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80", cat: "manpower", arTitle: "عمليات الهندسة الإنشائية", enTitle: "Structural Site Assembly Operations" },
-            { img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80", cat: "security", arTitle: "أطقم حماية المنشآت الحيوية", enTitle: "Infrastructural Shield Operations" },
-            { img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80", cat: "facility", arTitle: "إدارة المرافق الميكانيكية", enTitle: "Strategic Mechanical Services" },
-            { img: "https://images.unsplash.com/photo-1521791136368-1a46827d0515?auto=format&fit=crop&w=600&q=80", cat: "manpower", arTitle: "مركز التحكم والعمليات المشتركة", enTitle: "Central Operations Command Hub" },
-            { img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80", cat: "facility", arTitle: "الخدمات اللوجستية الفائقة للمستودعات", enTitle: "Automated Supply Staging Setup" }
-        ];
-
-        let currentLang = 'ar';
-        const body = document.body;
-
-        // --- STREAMING_CHUNK:Initializing page loaders and structural components... -->
-        // --- Page Loader ---
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const preloader = document.getElementById('preloader');
-                preloader.style.opacity = '0';
-                setTimeout(() => {
-                    preloader.style.display = 'none';
-                    initAnimations();
-                    drawOrgMatrix(); // Initial SVG calculation
-                }, 1000);
-            }, 1500);
-        });
-
-        // --- STREAMING_CHUNK:Rendering massive HTML dynamic modules (Services, Org Nodes, Clients)... -->
-        // --- DOM Generation Functions ---
-        function renderServices() {
-            const grid = document.getElementById('servicesGrid');
-            grid.innerHTML = '';
-            servicesData.forEach((s, idx) => {
-                const card = document.createElement('div');
-                card.className = "premium-card p-8 group hover-target org-node flex flex-col justify-between h-[280px]";
-                card.setAttribute('onclick', `showServiceDetails('${s.id}')`);
-                card.innerHTML = `
-                    <div>
-                        <i class="fa-solid ${s.icon} text-4xl text-gray-700 group-hover:text-primary transition-colors mb-6 block"></i>
-                        <h3 class="text-lg font-bold uppercase mb-3 text-white transition-colors group-hover:text-primary">${s[currentLang].t}</h3>
-                        <p class="text-xs text-gray-500 leading-relaxed line-clamp-3">${s[currentLang].d}</p>
-                    </div>
-                    <span class="text-[10px] font-mono tracking-widest text-[#C04F15] uppercase border-t border-white/5 pt-3 flex items-center justify-between">
-                        <span>Active Scope</span>
-                        <i class="fa-solid fa-chevron-right text-[8px] transition-transform group-hover:translate-x-1"></i>
-                    </span>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function renderOrgChart() {
-            const headsContainer = document.getElementById('layer-heads');
-            const leadsContainer = document.getElementById('layer-leads');
-            headsContainer.innerHTML = '';
-            leadsContainer.innerHTML = '';
-
-            // Render Heads
-            orgData.heads.forEach(h => {
-                const node = document.createElement('div');
-                node.className = "org-node premium-card p-5 flex-1 text-center hover-target mx-1 select-none border-white/10";
-                node.id = `node-${h.id}`;
-                node.onclick = () => showNodeDetails(h.id);
-                node.innerHTML = `
-                    <div class="w-10 h-10 rounded-full bg-[#111] mx-auto mb-3 flex items-center justify-center border border-primary/20">
-                        <i class="fa-solid ${h.icon} text-primary"></i>
-                    </div>
-                    <h5 class="font-bold text-xs uppercase text-white">${h[currentLang]}</h5>
-                    <p class="text-[9px] text-gray-500 font-mono mt-1">${h.role[currentLang]}</p>
-                `;
-                headsContainer.appendChild(node);
-            });
-
-            // Render Leads
-            orgData.leads.forEach(l => {
-                const node = document.createElement('div');
-                node.className = "org-node premium-card p-4 text-center border-white/5 opacity-80 hover:opacity-100 transition-opacity hover-target";
-                node.id = `node-${l.id}`;
-                node.onclick = () => showNodeDetails(l.id);
-                node.innerHTML = `
-                    <h6 class="font-black text-white text-[10px] uppercase">${l[currentLang]}</h6>
-                    <span class="text-[8px] uppercase tracking-widest text-primary font-mono mt-1 block">UNIT OFFICER</span>
-                `;
-                leadsContainer.appendChild(node);
-            });
-        }
-
-        function renderClients() {
-            const grid = document.getElementById('clientsGrid');
-            grid.innerHTML = '';
-            clientsData.forEach((c, idx) => {
-                const card = document.createElement('div');
-                card.className = "premium-card p-6 flex flex-col items-center justify-center h-32 cursor-pointer border-white/5 group hover-target";
-                card.setAttribute('onclick', `showClientDetails(${idx})`);
-                card.innerHTML = `
-                    <span class="text-2xl font-black tracking-[0.2em] text-gray-600 group-hover:text-primary transition-colors font-mono select-none">${c.logo}</span>
-                    <span class="text-[9px] text-gray-500 uppercase tracking-widest mt-2 block">${c.name}</span>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function renderGallery() {
-            const grid = document.getElementById('galleryGrid');
-            grid.innerHTML = '';
-            galleryData.forEach((item, idx) => {
-                const card = document.createElement('div');
-                card.className = `premium-card overflow-hidden group hover-target h-[320px] gallery-item-block cat-${item.cat}`;
-                card.setAttribute('onclick', `openLightbox('${item.img}', '${currentLang === 'ar' ? item.arTitle : item.enTitle}')`);
-                card.innerHTML = `
-                    <div class="w-full h-full overflow-hidden relative">
-                        <img src="${item.img}" alt="${item.arTitle}" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6 z-10">
-                            <span class="text-[9px] tracking-widest uppercase bg-primary text-white font-mono px-2 py-1 w-max mb-2">${item.cat}</span>
-                            <h4 class="text-sm font-bold text-white tracking-wide uppercase">${currentLang === 'ar' ? item.arTitle : item.enTitle}</h4>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // --- STREAMING_CHUNK:Initializing language swap metrics and localized values... -->
-        // --- Language Engine Switcher ---
-        function setLanguage(lang) {
-            currentLang = lang;
-            body.className = `lang-${lang} bg-bg-dark text-white overflow-x-hidden scroll-smooth`;
-            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            
-            // Translate static elements
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if(i18n[lang][key]) el.innerHTML = i18n[lang][key];
-            });
-
-            // Update UI State Language Toggles
-            document.getElementById('langToggle').innerText = lang === 'ar' ? 'EN' : 'AR';
-            
-            // Fix contextual RTL icons
-            document.querySelectorAll('.rtl-icon').forEach(icon => {
-                if(lang === 'ar') { icon.classList.replace('fa-arrow-right', 'fa-arrow-left'); }
-                else { icon.classList.replace('fa-arrow-left', 'fa-arrow-right'); }
-            });
-
-            // Re-render modules
-            renderServices();
-            renderOrgChart();
-            renderClients();
-            renderGallery();
-            
-            // Redraw organizational path connecting cables
-            setTimeout(drawOrgMatrix, 400);
-        }
-
-        document.getElementById('langToggle').addEventListener('click', () => {
-            setLanguage(currentLang === 'ar' ? 'en' : 'ar');
-        });
-
-        // Initialize default language
-        setLanguage('ar');
-
-        // --- STREAMING_CHUNK:Configuring custom cursor track trail and hover effects... -->
-        // --- Custom Cursor Logic ---
-        const cursorDot = document.getElementById('cursorDot');
-        const cursorOutline = document.getElementById('cursorOutline');
-        window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.transform = `translate(${posX}px, ${posY}px)`;
-            cursorOutline.animate({
-                transform: `translate(${posX}px, ${posY}px)`
-            }, { duration: 400, fill: "forwards" });
-        });
-
-        const setupHoverTargets = () => {
-            document.querySelectorAll('.hover-target, a, button, input, textarea, .org-node').forEach(el => {
-                el.addEventListener('mouseenter', () => body.classList.add('cursor-hover'));
-                el.addEventListener('mouseleave', () => body.classList.remove('cursor-hover'));
-            });
-        };
-        setTimeout(setupHoverTargets, 2000); // Wait for DOM stabilization
-
-        // --- Navigation Drawer ---
-        const menuToggle = document.getElementById('menuToggle');
-        const navOverlay = document.getElementById('navOverlay');
-        const header = document.getElementById('mainHeader');
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navOverlay.classList.toggle('active');
-            if(navOverlay.classList.contains('active')) {
-                body.style.overflow = 'hidden';
-                header.style.mixBlendMode = 'normal';
-            } else {
-                body.style.overflow = '';
-                setTimeout(() => header.style.mixBlendMode = 'difference', 800);
-            }
-        });
-
-        document.querySelectorAll('.menu-link').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navOverlay.classList.remove('active');
-                body.style.overflow = '';
-                setTimeout(() => header.style.mixBlendMode = 'difference', 800);
-            });
-        });
-
-        // --- STREAMING_CHUNK:Initializing canvas physics for neural background grids... -->
-        // --- Canvas Background Particle Physics ---
-        const canvas = document.getElementById('networkCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 140 };
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-        window.addEventListener('mouseout', () => {
-            mouse.x = undefined; mouse.y = undefined;
-        });
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.baseX = this.x; this.baseY = this.y;
-                this.density = (Math.random() * 25) + 1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.closePath();
-                ctx.fill();
-            }
-            update() {
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                let forceDirectionX = dx / distance;
-                let forceDirectionY = dy / distance;
-                let maxDistance = mouse.radius;
-                let force = (maxDistance - distance) / maxDistance;
-                let directionX = forceDirectionX * force * this.density;
-                let directionY = forceDirectionY * force * this.density;
-
-                if (distance < mouse.radius) {
-                    this.x -= directionX;
-                    this.y -= directionY;
-                } else {
-                    if (this.x !== this.baseX) {
-                        let dx = this.x - this.baseX;
-                        this.x -= dx / 15;
-                    }
-                    if (this.y !== this.baseY) {
-                        let dy = this.y - this.baseY;
-                        this.y -= dy / 15;
-                    }
-                }
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            let numberOfParticles = (canvas.width * canvas.height) / 11000;
-            for (let i = 0; i < numberOfParticles; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'rgba(192, 79, 21, 0.7)';
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-            }
-            connectParticles();
-            requestAnimationFrame(animateCanvas);
-        }
-
-        function connectParticles() {
-            let opacityValue = 1;
-            for (let a = 0; a < particles.length; a++) {
-                for (let b = a; b < particles.length; b++) {
-                    let distance = ((particles[a].x - particles[b].x) * (particles[a].x - particles[b].x))
-                                 + ((particles[a].y - particles[b].y) * (particles[a].y - particles[b].y));
-                    if (distance < (canvas.width / 8) * (canvas.height / 8)) {
-                        opacityValue = 1 - (distance / 22000);
-                        ctx.strokeStyle = 'rgba(192, 79, 21,' + opacityValue * 0.18 + ')';
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-        initParticles();
-        animateCanvas();
-
-        // --- STREAMING_CHUNK:Calculating and drawing bezier SVG connector paths for Org Chart Nodes... -->
-        // --- Dynamic Bezier SVG Connectors ---
-        let svgTimeout;
-        function drawOrgMatrix() {
-            const svg = document.getElementById('matrixSvg');
-            const container = document.getElementById('orgChartContainer');
-            if(!svg || !container) return;
-            
-            svg.innerHTML = '';
-            
-            const cRect = container.getBoundingClientRect();
-            svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
-            svg.style.width = cRect.width + 'px';
-            svg.style.height = cRect.height + 'px';
-
-            const getCenter = (elId) => {
-                const el = document.getElementById(elId);
-                if(!el) return null;
-                const rect = el.getBoundingClientRect();
-                return {
-                    x: (rect.left - cRect.left) + rect.width / 2,
-                    y: (rect.top - cRect.top) + rect.height / 2,
-                    top: (rect.top - cRect.top),
-                    bottom: (rect.bottom - cRect.top)
-                };
-            };
-
-            const drawCurve = (start, end, isMain = false) => {
-                if(!start || !end) return;
-                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-                const ctrlY = start.bottom + (end.top - start.bottom) / 2;
-                const d = `M ${start.x} ${start.bottom} C ${start.x} ${ctrlY}, ${end.x} ${ctrlY}, ${end.x} ${end.top}`;
-                
-                path.setAttribute("d", d);
-                if(isMain) {
-                    path.classList.add('animated');
-                    path.style.stroke = 'rgba(192, 79, 21, 0.28)';
-                }
-                
-                const targetNode = document.getElementById(end.id);
-                if(targetNode) {
-                    targetNode.addEventListener('mouseenter', () => path.classList.add('active-path'));
-                    targetNode.addEventListener('mouseleave', () => path.classList.remove('active-path'));
-                }
-                
-                svg.appendChild(path);
-            };
-
-            const ceo = getCenter('node-ceo');
-            if(!ceo) return;
-            ceo.bottom = ceo.bottom;
-
-            // Connect CEO to Department Heads
-            orgData.heads.forEach(h => {
-                const headNodeId = `node-${h.id}`;
-                const head = getCenter(headNodeId);
-                if(head) {
-                    head.id = headNodeId;
-                    drawCurve(ceo, head, true);
-
-                    // Connect this head to its designated 3 Leads
-                    const headLeads = orgData.leads.filter(l => l.headId === h.id);
-                    headLeads.forEach(leadItem => {
-                        const leadNodeId = `node-${leadItem.id}`;
-                        const lead = getCenter(leadNodeId);
-                        if(lead) {
-                            lead.id = leadNodeId;
-                            drawCurve(head, lead, false);
-                        }
-                    });
-                }
-            });
-        }
-
-        window.addEventListener('resize', () => {
-            clearTimeout(svgTimeout);
-            svgTimeout = setTimeout(drawOrgMatrix, 200);
-            resizeCanvas();
-            initParticles();
-        });
-
-        // --- STREAMING_CHUNK:Configuring animations for counters and scroll triggering... -->
-        // --- GSAP and Reveal Animations ---
-        function initAnimations() {
-            const reveals = document.querySelectorAll('.reveal-elem');
-            reveals.forEach(elem => {
-                gsap.fromTo(elem, 
-                    { y: 50, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: elem, start: "top 85%" } }
-                );
-            });
-
-            const counters = document.querySelectorAll('.count-up');
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                ScrollTrigger.create({
-                    trigger: counter,
-                    start: "top 80%",
-                    once: true,
-                    onEnter: () => {
-                        gsap.to(counter, {
-                            innerHTML: target,
-                            duration: 2.2,
-                            snap: { innerHTML: 1 },
-                            ease: "power2.out",
-                            onUpdate: function() {
-                                counter.innerHTML = Math.ceil(this.targets()[0].innerHTML).toLocaleString();
-                                if(this.progress() === 1) counter.innerHTML = '+' + counter.innerHTML;
-                            }
-                        });
-                    }
-                });
-            });
-        }
-
-        // --- STREAMING_CHUNK:Configuring custom modulatory panels and interactive CV Dispatcher to mailto... -->
-        // --- Modal System ---
-        const sysModal = document.getElementById('sysModal');
-        const modalBody = document.getElementById('modalBody');
-
-        function openModal(htmlContent) {
-            modalBody.innerHTML = htmlContent;
-            sysModal.classList.add('active');
-            body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            sysModal.classList.remove('active');
-            body.style.overflow = '';
-        }
-
-        // Services detailed view
-        function showServiceDetails(serviceId) {
-            const target = servicesData.find(s => s.id === serviceId);
-            if(target) {
-                openModal(`
-                    <i class="fa-solid ${target.icon} text-5xl text-primary mb-6 block"></i>
-                    <h3 class="text-2xl font-black uppercase text-white mb-4">${target[currentLang].t}</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">${target[currentLang].d}</p>
-                `);
-            }
-        }
-
-        // Org node modal view
-        function showNodeDetails(nodeId) {
-            let title = "", desc = "";
-            if(nodeId === 'ceo') {
-                title = currentLang === 'ar' ? 'سالم سعيد' : 'Saleem Saeed';
-                desc = currentLang === 'ar' ? 'السلطة العليا لرسم استراتيجيات التعبئة والتحالف التشغيلي للمشروعات الفيدرالية والسيادية.' : 'The peak of command matrix shoring up strategic deployment allocations for federal institutions.';
-            } else if(nodeId.startsWith('h')) {
-                const head = orgData.heads.find(h => h.id === nodeId);
-                if(head) {
-                    title = head[currentLang];
-                    desc = currentLang === 'ar' ? `يشرف هذا القطاع الإداري التكاملي على مهام ${title} لضمان سرعة تلبية الطلبات الموكلة.` : `Enforcing absolute operations scope in ${title} across high-compliance frameworks.`;
-                }
-            } else {
-                const lead = orgData.leads.find(l => l.id === nodeId);
-                if(lead) {
-                    title = lead[currentLang];
-                    desc = currentLang === 'ar' ? `مسؤول تشغيل ومراقبة مباشر لوحدات الدعم الخاصة بالتخصص: ${title}.` : `Directly monitoring and auditing technical units representing: ${title}.`;
-                }
-            }
-            if(title) {
-                openModal(`
-                    <i class="fa-solid fa-sitemap text-5xl text-primary mb-6 block"></i>
-                    <h3 class="text-2xl font-black uppercase text-white mb-4">${title}</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">${desc}</p>
-                `);
-            }
-        }
-
-        // Client Details Modal
-        function showClientDetails(clientIndex) {
-            const client = clientsData[clientIndex];
-            if(client) {
-                openModal(`
-                    <div class="text-3xl font-black text-primary font-mono mb-4">${client.logo}</div>
-                    <h3 class="text-xl font-bold uppercase text-white mb-4">${client.name}</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">${currentLang === 'ar' ? client.arDesc : client.enDesc}</p>
-                `);
-            }
-        }
-
-        // Image Lightbox System
-        function openLightbox(imgUrl, title) {
-            openModal(`
-                <img src="${imgUrl}" alt="${title}" class="w-full h-auto max-h-[70vh] object-contain border border-white/5 mb-4">
-                <h4 class="text-sm font-bold text-white uppercase tracking-wider">${title}</h4>
-            `);
-        }
-
-        // Gallery Filter Logic
-        function filterGallery(category) {
-            const items = document.querySelectorAll('.gallery-item-block');
-            items.forEach(item => {
-                if(category === 'all' || item.classList.contains(`cat-${category}`)) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-
-            // Active button styling switch
-            const buttons = document.querySelectorAll('#galleryFilters button');
-            buttons.forEach(btn => {
-                btn.className = "border border-white/10 px-4 py-2 text-gray-400 hover:text-white hover:border-primary hover-target";
-            });
-            document.getElementById(`filter-${category}`).className = "border border-primary bg-primary text-white px-4 py-2 hover-target";
-        }
-
-        // Update uploaded File display text
-        function updateFileName(input) {
-            const display = document.getElementById('fileNameDisplay');
-            if(input.files && input.files[0]) {
-                display.innerText = input.files[0].name;
-                display.classList.add('text-primary');
-            } else {
-                display.innerText = i18n[currentLang].lbl_file;
-                display.classList.remove('text-primary');
-            }
-        }
-
-        // Secure CV Dispatcher & Mailto system
-        document.getElementById('cvDispatcherForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const name = document.getElementById('f_name').value.trim();
-            const phone = document.getElementById('f_phone').value.trim();
-            const role = document.getElementById('f_role').value.trim();
-            
-            const subject = encodeURIComponent(`PURE TALENT APPLICATION: ${name} - ${role}`);
-            let bodyText = "";
-            
-            
-if (currentLang === 'ar') {
-    bodyText = `Dear PURE TALENT Recruitment Team,
-
-I hope this message finds you well.
-
-Please find below my professional details for your consideration regarding potential opportunities within PURE TALENT:
-
-- Full Name: ${name}
-- Phone Number: ${phone}
-- Area of Expertise: ${role}
-
-I am highly interested in joining your esteemed organization and contributing my skills and experience to your team.
-
-Thank you for your time and consideration. I look forward to the opportunity to discuss my application further.
-
-Best regards,
-${name}`;
-} else {
-    bodyText = `Dear PURE TALENT Recruitment Team,
-
-I hope this message finds you well.
-
-Please find below my professional details for your consideration regarding potential opportunities within PURE TALENT:
-
-- Full Name: ${name}
-- Phone Number: ${phone}
-- Area of Expertise: ${role}
-
-I am highly interested in joining your esteemed organization and contributing my skills and experience to your team.
-
-Thank you for your time and consideration. I look forward to the opportunity to discuss my application further.
-
-Best regards,
-${name}`;
-}
-
-
-            const mailtoLink = `https://mail.google.com/mail/?view=cm&fs=1&to=info@puretalent.ae&su=${subject}&body=${encodeURIComponent(bodyText)}`;
-            
-            openModal(`
-                <i class="fa-solid fa-shield-halved text-5xl text-primary mb-6 block"></i>
-                <h3 class="text-2xl font-black uppercase text-white mb-4">${i18n[currentLang].msg_redirect}</h3>
-                <p class="text-gray-400 text-sm leading-relaxed mb-8 border border-white/5 p-4 bg-black/60">${i18n[currentLang].msg_attach_remind}</p>
-                <a href="${mailtoLink}" target="_blank" onclick="closeModal()" class="inline-block bg-primary text-white px-8 py-3 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
-                    ${i18n[currentLang].btn_understand}
-                </a>
-            `);
-            
-            e.target.reset();
-            document.getElementById('fileNameDisplay').innerText = i18n[currentLang].lbl_file;
-            document.getElementById('fileNameDisplay').classList.remove('text-primary');
-        });
-
-        // Contact Form Processing
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('c_name').value.trim();
-            const email = document.getElementById('c_email').value.trim();
-            const subj = document.getElementById('c_subject').value.trim();
-            const msg = document.getElementById('c_message').value.trim();
-
-            const mailSubject = encodeURIComponent(`PURE TALENT INQUIRY: ${subj}`);
-            const mailBody = encodeURIComponent(`Sender: ${name}\nEmail: ${email}\n\nInquiry Message:\n${msg}`);
-            const contactMailto = `mailto:info@puretalent.ae?subject=${mailSubject}&body=${mailBody}`;
-
-            window.open(contactMailto, '_blank');
-            e.target.reset();
-        });
-
-    </script>
-</body>
+    <script src="js/chatbot-knowledge.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
